@@ -1,863 +1,311 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="RF Agency — агентство продвижения для игровых стримеров. Рекламные интеграции, партнёрские программы и развитие канала." />
-  <title>RF Agency — Превращаем твой стрим в стабильный доход</title>
-  
-  <!-- Фавиконка (иконка вкладки) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a0a12'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='bold' font-size='14' fill='url(%23g)' text-anchor='middle'%3ERF%3C/text%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ============ 1. Переменные и сброс ============ */
-    :root {
-      --ink-950: #07070c;
-      --ink-900: #0a0a12;
-      --ink-800: #101018;
-      --ink-700: #16161f;
-      --ink-600: #1e1e2a;
-      --violet: #8b5cf6;
-      --purple: #a855f7;
-      --blue:   #3b82f6;
-      --cyan:   #22d3ee;
-      --slate-300: #cbd5e1;
-      --slate-400: #94a3b8;
-      --slate-500: #64748b;
-      --slate-600: #475569;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 24px;
-      --radius-full: 9999px;
-      --font-body: 'Manrope', sans-serif;
-      --font-display: 'Unbounded', sans-serif;
-      --shadow-glow-violet: 0 0 32px -8px rgba(139, 92, 246, 0.7);
-      --easing: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      background: var(--ink-950);
-      color: var(--slate-300);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      line-height: 1.5;
-    }
-    h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
-    a { color: inherit; text-decoration: none; }
-    ul, ol { list-style: none; margin: 0; padding: 0; }
-    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
-    img, svg { display: block; }
-    ::selection { background: rgba(139, 92, 246, 0.4); color: #fff; }
-
-    /* ============ 2. Общие утилиты ============ */
-    .container { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
-    @media (min-width: 640px) { .container { padding: 0 2rem; } }
-
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 1rem;
-      border-radius: var(--radius-full); border: 1px solid rgba(139, 92, 246, 0.25);
-      background: rgba(139, 92, 246, 0.1); font-size: 0.75rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em; color: var(--violet);
-    }
-
-    .text-gradient {
-      background: linear-gradient(to right, var(--violet), var(--purple), var(--cyan));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 1rem 2rem; border-radius: var(--radius-full); font-weight: 700; font-size: 1rem;
-      transition: transform 0.3s var(--easing), box-shadow 0.3s var(--easing), border-color 0.3s, background 0.3s;
-    }
-    .btn--primary {
-      background: linear-gradient(to right, var(--violet), var(--blue));
-      color: #fff; position: relative; overflow: hidden;
-    }
-    .btn--primary:hover { transform: scale(1.03); box-shadow: 0 0 44px -8px rgba(139, 92, 246, 0.9); }
-    .btn--primary::after {
-      content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(255,255,255,0.25), transparent);
-      transform: translateX(-100%); transition: transform 0.7s;
-    }
-    .btn--primary:hover::after { transform: translateX(100%); }
-    .btn--ghost { border: 1px solid rgba(255, 255, 255, 0.1); color: var(--slate-300); }
-    .btn--ghost:hover { border-color: rgba(139, 92, 246, 0.5); color: #fff; }
-
-    .section { position: relative; padding: 6rem 0; }
-    @media (min-width: 1024px) { .section { padding: 8rem 0; } }
-    .section__title { margin-top: 1.25rem; font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.2; color: #fff; }
-    .section__lead { margin-top: 1.25rem; color: var(--slate-400); max-width: 42rem; }
-
-    /* ============ 3. Scroll-reveal ============ */
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s var(--easing), transform 0.8s var(--easing); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-    /* ============ 4. Header ============ */
-    .header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background 0.5s, border-color 0.5s; }
-    .header.is-scrolled, .header.is-open { background: rgba(7, 7, 12, 0.85); backdrop-filter: blur(24px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    .header__nav { height: 5rem; display: flex; align-items: center; justify-content: space-between; }
-    
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand__logo {
-      display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem;
-      border-radius: var(--radius-md); border: 1px solid rgba(139, 92, 246, 0.3);
-      background: var(--ink-800); overflow: hidden; transition: all 0.3s;
-    }
-    .brand:hover .brand__logo { border-color: rgba(139, 92, 246, 0.6); box-shadow: 0 0 24px -4px rgba(139, 92, 246, 0.6); }
-    .brand__text { display: flex; flex-direction: column; line-height: 1; }
-    .brand__name { font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; color: #fff; }
-    .brand__tag { margin-top: 0.25rem; font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.25em; color: var(--slate-500); }
-
-    .nav-links { display: none; align-items: center; gap: 2rem; }
-    @media (min-width: 1024px) { .nav-links { display: flex; } }
-    .nav-links a { position: relative; font-size: 0.875rem; font-weight: 600; color: var(--slate-400); transition: color 0.3s; }
-    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -0.375rem; height: 1px; width: 0; background: linear-gradient(to right, var(--violet), var(--cyan)); transition: width 0.3s; }
-    .nav-links a:hover { color: #fff; }
-    .nav-links a:hover::after { width: 100%; }
-
-    .header__cta { display: none; }
-    @media (min-width: 1024px) { .header__cta { display: block; } }
-    .header__cta .btn { padding: 0.75rem 1.5rem; font-size: 0.875rem; }
-
-    .menu-toggle { position: relative; z-index: 50; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1); background: var(--ink-800); }
-    @media (min-width: 1024px) { .menu-toggle { display: none; } }
-    .menu-toggle__inner { display: flex; flex-direction: column; gap: 0.375rem; align-items: center; }
-    .menu-toggle__bar { width: 1.25rem; height: 2px; border-radius: 2px; background: #fff; transition: all 0.3s; }
-    .menu-toggle__bar:nth-child(2) { background: linear-gradient(to right, var(--violet), var(--cyan)); }
-    .menu-toggle[aria-expanded='true'] .menu-toggle__bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-    .menu-toggle[aria-expanded='true'] .menu-toggle__bar:nth-child(2) { transform: scaleX(0); opacity: 0; }
-    .menu-toggle[aria-expanded='true'] .menu-toggle__bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-    /* ============ 5. Мобильное меню ============ */
-    .mobile-menu { position: fixed; inset: 5rem 0 0 0; z-index: 40; background: rgba(7, 7, 12, 0.98); backdrop-filter: blur(40px); padding: 2rem 1.5rem 2.5rem; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; opacity: 0; transition: opacity 0.5s, visibility 0.5s; }
-    .mobile-menu.is-open { visibility: visible; opacity: 1; }
-    @media (min-width: 1024px) { .mobile-menu { display: none; } }
-    .mobile-menu__list { display: flex; flex-direction: column; gap: 0.5rem; }
-    .mobile-menu__link { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(16, 16, 24, 0.6); font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; color: #fff; transform: translateX(24px); opacity: 0; transition: all 0.5s var(--easing); }
-    .mobile-menu.is-open .mobile-menu__link { transform: translateX(0); opacity: 1; }
-    .mobile-menu__link:hover { border-color: rgba(139, 92, 246, 0.4); }
-    .mobile-menu__link span { color: var(--violet); }
-    .mobile-menu__footer { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; opacity: 0; transform: translateY(24px); transition: all 0.5s var(--easing) 0.4s; }
-    .mobile-menu.is-open .mobile-menu__footer { opacity: 1; transform: translateY(0); }
-
-    /* ============ 6. Hero ============ */
-    .hero { position: relative; overflow: hidden; padding: 8rem 0 5rem; }
-    @media (min-width: 640px) { .hero { padding-top: 10rem; } }
-    @media (min-width: 1024px) { .hero { padding-top: 11rem; padding-bottom: 7rem; } }
-    .hero__grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%); mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%); }
-    .hero__glow--1 { position: absolute; top: -10rem; left: 50%; transform: translateX(-50%); width: 560px; height: 560px; border-radius: 50%; background: rgba(139, 92, 246, 0.2); filter: blur(140px); }
-    .hero__glow--2 { position: absolute; top: 33%; right: -8rem; width: 420px; height: 420px; border-radius: 50%; background: rgba(59, 130, 246, 0.1); filter: blur(120px); }
-    .hero__container { position: relative; display: grid; gap: 4rem; align-items: center; }
-    @media (min-width: 1024px) { .hero__container { grid-template-columns: 1fr 1fr; gap: 3rem; } }
-    .hero__content { text-align: center; }
-    @media (min-width: 1024px) { .hero__content { text-align: left; } }
-    .hero__title { font-family: var(--font-display); font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 700; line-height: 1.12; color: #fff; margin-top: 1.75rem; }
-    .hero__lead { margin: 1.5rem auto 0; max-width: 36rem; font-size: 1.125rem; line-height: 1.6; color: var(--slate-400); }
-    @media (min-width: 1024px) { .hero__lead { margin-left: 0; } }
-    .hero__actions { margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-    @media (min-width: 640px) { .hero__actions { flex-direction: row; } }
-    @media (min-width: 1024px) { .hero__actions { justify-content: flex-start; } }
-    .hero__actions .btn { width: 100%; }
-    @media (min-width: 640px) { .hero__actions .btn { width: auto; } }
-    .hero__footnote { margin-top: 2rem; font-size: 0.875rem; color: var(--slate-500); }
-
-    .dot-ping { position: relative; width: 8px; height: 8px; }
-    .dot-ping::before, .dot-ping::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--violet); }
-    .dot-ping::before { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; opacity: 0.75; }
-
-    /* Мокап стрима */
-    .stream-mock { position: relative; max-width: 520px; margin: 0 auto; width: 100%; }
-    .stream-mock__glow { position: absolute; inset: -2rem; border-radius: 2.5rem; background: linear-gradient(to top right, rgba(139, 92, 246, 0.25), rgba(168, 85, 247, 0.1), rgba(34, 211, 238, 0.2)); filter: blur(40px); animation: pulseGlow 3.5s ease-in-out infinite; }
-    .stream-mock__card { position: relative; padding: 1.25rem; border-radius: var(--radius-xl); border: 1px solid rgba(139, 92, 246, 0.25); background: rgba(10, 10, 18, 0.9); box-shadow: 0 20px 60px -20px rgba(0,0,0,0.8); backdrop-filter: blur(24px); }
-    .stream-mock__toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-    .stream-mock__dots { display: flex; gap: 0.5rem; }
-    .stream-mock__dot { width: 12px; height: 12px; border-radius: 50%; }
-    .stream-mock__dot--red { background: rgba(239, 68, 68, 0.8); }
-    .stream-mock__dot--yellow { background: rgba(234, 179, 8, 0.7); }
-    .stream-mock__dot--green { background: rgba(34, 197, 94, 0.7); }
-    .stream-mock__live { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; border-radius: var(--radius-full); background: rgba(239, 68, 68, 0.15); font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #f87171; }
-    .stream-mock__viewers { padding: 0.25rem 0.75rem; border-radius: var(--radius-full); background: var(--ink-600); font-size: 0.625rem; font-weight: 600; color: var(--slate-400); }
-    .stream-mock__video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(to bottom right, #1b1038, #101024, #061428); }
-    .stream-mock__video-bg { position: absolute; inset: 0; opacity: 0.4; background: radial-gradient(circle at 25% 30%, rgba(139, 92, 246, 0.45), transparent 45%), radial-gradient(circle at 75% 70%, rgba(34, 211, 238, 0.35), transparent 45%); }
-    .stream-mock__video-mountain { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; opacity: 0.6; clip-path: polygon(0 100%, 0 55%, 12% 40%, 25% 60%, 38% 30%, 55% 55%, 70% 25%, 85% 50%, 100% 35%, 100% 100%); background: linear-gradient(180deg, rgba(139, 92, 246, 0.35), rgba(10, 10, 18, 0.9)); }
-    .stream-mock__badge { position: absolute; display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.75rem; border-radius: 8px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); font-size: 0.625rem; font-weight: 600; color: var(--slate-300); }
-    .stream-mock__badge--category { top: 1rem; left: 1rem; }
-    .stream-mock__badge--mic { bottom: 1rem; right: 1rem; }
-    .stream-mock__badge--category .stream-mock__dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: pulseGlow 3.5s ease-in-out infinite; }
-    .stream-mock__chat { margin-top: 1rem; padding: 0.875rem; border-radius: var(--radius-lg); background: rgba(16, 16, 24, 0.7); display: flex; flex-direction: column; gap: 0.5rem; }
-    .chat-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 10px; background: rgba(22, 22, 31, 0.6); font-size: 0.75rem; animation: chatIn 0.6s ease-out both; }
-    .chat-line__name { font-weight: 700; }
-    .chat-line__text { color: var(--slate-400); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .mic { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
-    .mic span { width: 3px; border-radius: 2px; animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-    .mic span:nth-child(1) { height: 60%; background: var(--cyan); }
-    .mic span:nth-child(2) { height: 100%; background: var(--violet); animation-delay: 0.2s; }
-    .mic span:nth-child(3) { height: 40%; background: var(--blue); animation-delay: 0.4s; }
-
-    /* Плавающие карточки */
-    .float-card { position: absolute; z-index: 10; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius-lg); background: rgba(16, 16, 24, 0.95); backdrop-filter: blur(24px); box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.8); border: 1px solid; }
-    .float-card__icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(255, 255, 255, 0.05); font-size: 1.125rem; }
-    .float-card__body { line-height: 1.2; }
-    .float-card__label { font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-500); }
-    .float-card__value { font-size: 0.875rem; font-weight: 800; color: #fff; margin-top: 2px; }
-    .float-card__sub { font-size: 0.625rem; color: var(--slate-500); margin-top: 2px; }
-    .float-card--donate { top: 4rem; left: -1rem; border-color: rgba(34, 211, 238, 0.3); background: linear-gradient(to right, rgba(34, 211, 238, 0.2), transparent), rgba(16, 16, 24, 0.95); animation: float 7s ease-in-out infinite; }
-    .float-card--contract { top: 33%; right: -0.75rem; border-color: rgba(139, 92, 246, 0.3); background: linear-gradient(to right, rgba(139, 92, 246, 0.2), transparent), rgba(16, 16, 24, 0.95); animation: float 5.5s ease-in-out 0.8s infinite; }
-    .float-card--partner { bottom: -1.5rem; left: 2rem; border-color: rgba(59, 130, 246, 0.3); background: linear-gradient(to right, rgba(59, 130, 246, 0.2), transparent), rgba(16, 16, 24, 0.95); animation: float 4.5s ease-in-out 1.6s infinite; }
-    @media (min-width: 640px) { .float-card--donate { left: -2.5rem; } .float-card--contract { right: -2rem; } }
-
-    /* ============ 8. About ============ */
-    .about__grid { display: grid; gap: 3.5rem; align-items: start; }
-    @media (min-width: 1024px) { .about__grid { grid-template-columns: 1fr 1.2fr; } }
-    .about-cards { display: grid; gap: 1rem; }
-    @media (min-width: 640px) { .about-cards { grid-template-columns: 1fr 1fr; } }
-    .about-card { padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(16, 16, 24, 0.6); transition: all 0.3s; }
-    .about-card:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.4); box-shadow: 0 16px 48px -16px rgba(139, 92, 246, 0.4); }
-    .about-card__icon { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1); background: var(--ink-700); font-size: 1.5rem; }
-    .about-card__title { margin-top: 1.25rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: #fff; }
-    .about-card__text { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.6; color: var(--slate-400); }
-
-    /* ============ 9. Services ============ */
-    .services-grid { margin-top: 3.5rem; display: grid; gap: 1.25rem; }
-    @media (min-width: 640px) { .services-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
-    .service-card { position: relative; display: flex; flex-direction: column; padding: 1.75rem; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(16, 16, 24, 0.6); transition: all 0.3s; overflow: hidden; }
-    .service-card:hover { transform: translateY(-8px); border-color: rgba(139, 92, 246, 0.5); box-shadow: 0 16px 50px -14px rgba(139, 92, 246, 0.55); }
-    .service-card__icon { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.1); background: var(--ink-700); font-size: 1.5rem; }
-    .service-card__title { margin-top: 1.5rem; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: #fff; }
-    .service-card__text { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.6; color: var(--slate-400); }
-
-    /* ============ 10. Process ============ */
-    .process-list { position: relative; margin-top: 4rem; display: grid; gap: 2.5rem; }
-    @media (min-width: 640px) { .process-list { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1024px) { .process-list { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
-    .process-list::before { content: ''; position: absolute; top: 2rem; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(139, 92, 246, 0.4), transparent); display: none; }
-    @media (min-width: 1024px) { .process-list::before { display: block; } }
-    .process-step { position: relative; text-align: center; }
-    @media (min-width: 1024px) { .process-step { text-align: left; } }
-    .process-step__num { position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; margin: 0 auto; border-radius: var(--radius-lg); border: 1px solid rgba(139, 92, 246, 0.3); background: var(--ink-900); font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: var(--violet); transition: all 0.3s; }
-    @media (min-width: 1024px) { .process-step__num { margin: 0; } }
-    .process-step:hover .process-step__num { transform: scale(1.1); border-color: rgba(139, 92, 246, 0.6); box-shadow: 0 0 32px -6px rgba(139, 92, 246, 0.8); }
-    .process-step__title { margin-top: 1.5rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; color: #fff; }
-    .process-step__text { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.6; color: var(--slate-400); }
-
-    /* ============ 11. Audience ============ */
-    .audience__grid { display: grid; gap: 3.5rem; align-items: center; }
-    @media (min-width: 1024px) { .audience__grid { grid-template-columns: 1fr 1.3fr; } }
-    .audience-note { margin-top: 2rem; display: flex; gap: 1rem; padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid rgba(139, 92, 246, 0.2); background: rgba(139, 92, 246, 0.05); }
-    .audience-note__icon { font-size: 1.5rem; }
-    .audience-note__text { font-size: 0.875rem; line-height: 1.6; color: var(--slate-300); }
-    .audience-cards { display: grid; gap: 1rem; }
-    @media (min-width: 640px) { .audience-cards { grid-template-columns: 1fr 1fr; } }
-    .audience-card { display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(16, 16, 24, 0.6); transition: all 0.3s; }
-    .audience-card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.4); box-shadow: 0 16px 48px -16px rgba(34, 211, 238, 0.35); }
-    .audience-card__icon { font-size: 1.875rem; }
-    .audience-card__title { margin-top: 1rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; color: #fff; }
-    .audience-card__text { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.6; color: var(--slate-400); }
-
-    /* ============ 12. Contact ============ */
-    .contact-wrapper { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.08); background: radial-gradient(46rem 22rem at 0% 0%, rgba(139, 92, 246, 0.2), transparent 60%), radial-gradient(40rem 22rem at 100% 100%, rgba(59, 130, 246, 0.14), transparent 60%), var(--ink-800); padding: 1.5rem; }
-    @media (min-width: 640px) { .contact-wrapper { padding: 2.5rem; } }
-    @media (min-width: 1024px) { .contact-wrapper { padding: 3.5rem; } }
-    .contact__grid { display: grid; gap: 2.5rem; align-items: start; }
-    @media (min-width: 1024px) { .contact__grid { grid-template-columns: 0.85fr 1.15fr; gap: 3.5rem; } }
-    .contact__title { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.2; color: #fff; }
-    .contact__lead { margin-top: 1.25rem; max-width: 28rem; line-height: 1.6; color: var(--slate-400); }
-    .contact__tg-btn { margin-top: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.5rem; border-radius: var(--radius-full); border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); font-size: 0.875rem; font-weight: 700; color: #fff; transition: all 0.3s; }
-    .contact__tg-btn:hover { border-color: rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.1); box-shadow: 0 0 28px -8px rgba(139, 92, 246, 0.7); }
-
-    .form-grid { display: grid; gap: 1.25rem; }
-    .form-group { display: grid; gap: 0.375rem; }
-    .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--slate-300); }
-    .form-control { min-height: 50px; width: 100%; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1); background: var(--ink-900); padding: 0 1rem; font-size: 0.875rem; color: #fff; outline: none; transition: all 0.3s; }
-    .form-control::placeholder { color: var(--slate-600); }
-    .form-control:focus { border-color: rgba(139, 92, 246, 0.6); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22); }
-    .form-control.error { border-color: rgba(239, 68, 68, 0.6); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14); }
-    select.form-control { appearance: none; padding-right: 3rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.2em; }
-    .form-hint { font-size: 0.75rem; color: var(--slate-500); }
-    .form-error { font-size: 0.75rem; font-weight: 500; color: #f87171; display: none; }
-    .form-error.is-visible { display: block; }
-    .form-row { display: grid; gap: 1.25rem; }
-    @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
-
-    .form-success { display: none; padding: 1.75rem; border-radius: var(--radius-xl); border: 1px solid rgba(52, 211, 153, 0.4); background: rgba(16, 16, 24, 0.8); }
-    .form-success.is-active { display: block; }
-    .form-success__icon { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); border: 1px solid rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.1); font-size: 1.5rem; color: #34d399; }
-    .form-success__title { margin-top: 1.5rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #fff; }
-    .form-success__text { margin-top: 0.75rem; line-height: 1.6; color: var(--slate-400); }
-    .form-success__textarea { margin-top: 1.25rem; width: 100%; resize: vertical; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1); background: var(--ink-900); padding: 0.75rem 1rem; font-size: 0.875rem; line-height: 1.6; color: var(--slate-300); outline: none; }
-    .form-success__actions { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-    @media (min-width: 640px) { .form-success__actions { flex-direction: row; } }
-    .form-success__edit { margin-top: 1.25rem; font-size: 0.875rem; color: var(--slate-500); text-decoration: underline; text-underline-offset: 4px; transition: color 0.3s; }
-    .form-success__edit:hover { color: #fff; }
-
-    /* ============ 13. Footer ============ */
-    .footer { position: relative; border-top: 1px solid rgba(255, 255, 255, 0.05); background: rgba(10, 10, 18, 0.6); padding: 3.5rem 0; }
-    .footer__grid { display: flex; flex-direction: column; gap: 2.5rem; }
-    @media (min-width: 1024px) { .footer__grid { flex-direction: row; align-items: flex-start; justify-content: space-between; } }
-    .footer__brand { max-width: 24rem; }
-    .footer__desc { margin-top: 1.25rem; font-size: 0.875rem; line-height: 1.6; color: var(--slate-500); }
-    .footer__nav-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate-500); }
-    .footer__nav-list { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2.5rem; }
-    @media (min-width: 640px) { .footer__nav-list { display: flex; flex-direction: column; gap: 0.75rem; } }
-    .footer__nav-list a { font-size: 0.875rem; font-weight: 500; color: var(--slate-400); transition: color 0.3s; }
-    .footer__nav-list a:hover { color: #fff; }
-    .footer__bottom { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; }
-    @media (min-width: 640px) { .footer__bottom { flex-direction: row; } }
-    .footer__copy { font-size: 0.75rem; color: var(--slate-600); }
-
-    /* ============ 14. Анимации ============ */
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-    @keyframes pulseGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-    @keyframes pulse { 50% { opacity: 0.5; } }
-    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
-    @keyframes chatIn { 0% { opacity: 0; transform: translate(-10px); } 100% { opacity: 1; transform: translate(0); } }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="RF Agency — агентство для игровых стримеров. Рекламные интеграции, партнёрские программы и развитие канала. 80% дохода — стримеру." />
+<title>RF Agency — Превращаем твой стрим в стабильный доход</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a0a12'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='bold' font-size='14' fill='url(%23g)' text-anchor='middle'%3ERF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#07070c;--s1:#0d0d15;--s2:#14141e;--line:rgba(255,255,255,.08);--v:#8b5cf6;--v2:#a78bfa;--t:#cbd5e1;--m:#94a3b8;--d:#64748b;--fd:'Unbounded',sans-serif;--e:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'Manrope',sans-serif;background:var(--bg);color:var(--t);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.c{max-width:72rem;margin:0 auto;padding:0 1.25rem}@media(min-width:640px){.c{padding:0 2rem}}
+.sec{padding:5rem 0}@media(min-width:1024px){.sec{padding:7rem 0}}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--v2);border:1px solid rgba(139,92,246,.3);padding:.35rem .9rem;border-radius:99px}
+h2{font-family:var(--fd);font-size:clamp(1.6rem,3.8vw,2.3rem);line-height:1.2;color:#fff;margin-top:1.1rem;font-weight:600}
+.lead{margin-top:1rem;color:var(--m);max-width:42rem}
+.acc{color:var(--v2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.8rem;border-radius:99px;font-weight:700;border:1px solid transparent;transition:transform .3s var(--e),box-shadow .3s,border-color .3s,background .3s}
+.btn-p{background:var(--v);color:#fff}.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(139,92,246,.9)}
+.btn-g{border-color:var(--line);color:#fff}.btn-g:hover{border-color:var(--v);background:rgba(139,92,246,.08)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--e),transform .7s var(--e)}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(52rem 34rem at 12% 6%,rgba(139,92,246,.17),transparent 60%),radial-gradient(46rem 32rem at 95% 40%,rgba(99,102,241,.12),transparent 60%),radial-gradient(42rem 28rem at 8% 95%,rgba(139,92,246,.13),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+.sec{border-top:1px solid rgba(255,255,255,.04)}.sec:nth-of-type(even){background:linear-gradient(180deg,rgba(139,92,246,.045),transparent 70%)}
+.br img{width:2.3rem;height:2.3rem;border-radius:10px;display:block}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s}
+.hd.sc,.hd.op{background:rgba(7,7,12,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nv{height:4.5rem;display:flex;align-items:center;justify-content:space-between}
+.br{display:flex;align-items:center;gap:.7rem;font-family:var(--fd);font-weight:600;font-size:.85rem;color:#fff}
+.br i{width:2.3rem;height:2.3rem;border-radius:10px;border:1px solid rgba(139,92,246,.4);background:var(--s2);display:grid;place-items:center;font-style:normal;color:var(--v2);font-size:.8rem}
+.lk{display:none;gap:1.7rem}.lk a{font-size:.85rem;font-weight:600;color:var(--m);transition:color .3s}.lk a:hover{color:#fff}
+.hc{display:none}.hc .btn{padding:.65rem 1.3rem;font-size:.85rem}
+.mt{width:2.6rem;height:2.6rem;border:1px solid var(--line);border-radius:10px;background:var(--s2);font-size:1.2rem}
+@media(min-width:1024px){.lk{display:flex}.hc{display:block}.mt{display:none}}
+.mm{position:fixed;inset:4.5rem 0 0;z-index:40;background:rgba(7,7,12,.98);padding:1.5rem;display:none;flex-direction:column;gap:.5rem;overflow-y:auto}.mm.op{display:flex}
+.mm a:not(.btn){padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;font-family:var(--fd);color:#fff}
+.mm .btn{margin-top:.5rem}
+/* hero */
+.hero{position:relative;padding:9rem 0 5rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 100%)}
+.hero .c{position:relative}
+.big{font-family:var(--fd);font-weight:700;color:rgba(255,255,255,.07);font-size:clamp(3.2rem,15vw,10rem);line-height:.9;letter-spacing:-.02em;margin-bottom:-.35em}
+h1{font-family:var(--fd);font-weight:700;color:#fff;font-size:clamp(2rem,5.4vw,3.8rem);line-height:1.12;max-width:50rem}
+.hero .lead{font-size:1.1rem;max-width:36rem}
+.acts{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.hint{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem}.hint span{font-size:.8rem;border:1px solid var(--line);padding:.4rem .9rem;border-radius:99px;color:var(--m)}
+/* steps */
+.steps{margin-top:3rem;display:grid;gap:1rem;counter-reset:s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:0}}
+.st{position:relative;padding:1.8rem;border:1px solid var(--line);background:var(--s1);transition:border-color .3s,transform .3s}
+.st:hover{border-color:rgba(139,92,246,.5);transform:translateY(-4px)}
+@media(min-width:900px){.st:first-child{border-radius:20px 0 0 20px}.st:last-child{border-radius:0 20px 20px 0}.st+.st{border-left:0}}
+@media(max-width:899px){.st{border-radius:18px}}
+.st b{font-family:var(--fd);font-size:2.4rem;color:var(--v);display:block}
+.st h3{font-family:var(--fd);font-size:1.05rem;color:#fff;margin-top:1rem}
+.st p{margin-top:.7rem;font-size:.9rem;color:var(--m)}
+/* platforms 3D */
+.pl{margin-top:3rem;display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));perspective:1000px}
+.p3{position:relative;aspect-ratio:1/1;border-radius:26px;display:grid;place-items:center;text-align:center;padding:1.2rem;background:linear-gradient(145deg,#1d1d2b,#0e0e16);border:1px solid rgba(255,255,255,.1);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -10px 24px rgba(0,0,0,.5) inset,0 30px 50px -20px rgba(0,0,0,.9),0 12px 0 -6px #0a0a10;transform:rotateX(8deg) rotateY(-8deg);transition:transform .5s var(--e),box-shadow .5s,border-color .4s;transform-style:preserve-3d}
+.p3:hover{transform:rotateX(0) rotateY(0) translateY(-8px);border-color:rgba(139,92,246,.6);box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 40px 60px -20px rgba(139,92,246,.45),0 12px 0 -6px #0a0a10}
+.p3 .lg{transform:translateZ(40px);display:grid;gap:.8rem;justify-items:center}
+.p3 img{max-width:70%;max-height:5rem;object-fit:contain}
+.p3 .wm{font-family:var(--fd);font-weight:700;font-size:1.35rem;color:#fff}
+.p3 small{display:block;font-size:.78rem;color:var(--m);transform:translateZ(20px)}
+.more{margin-top:2.2rem;padding:1.4rem 1.6rem;border:1px dashed rgba(139,92,246,.45);border-radius:18px;background:rgba(139,92,246,.05);display:flex;gap:1rem;align-items:center}
+.more b{font-family:var(--fd);font-size:1.6rem;color:var(--v2)}
+.more p{font-size:.92rem}
+/* money */
+.split{margin-top:2.5rem;display:flex;height:4.2rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);font-family:var(--fd);font-weight:700}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(.9rem,2.6vw,1.3rem)}
+.split .a{width:80%;background:var(--v)}.split .b{width:20%;background:var(--s2);color:var(--m)}
+.eg{margin-top:1.2rem;display:grid;gap:1rem}@media(min-width:760px){.eg{grid-template-columns:repeat(3,1fr)}}
+.bx{padding:1.4rem;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.bx small{color:var(--d);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.bx strong{display:block;margin-top:.4rem;font-family:var(--fd);font-size:1.6rem;color:#fff}
+.bx.h{border-color:rgba(139,92,246,.5)}.bx.h strong{color:var(--v2)}
+.note{margin-top:1rem;font-size:.9rem;color:var(--m)}
+.calc{margin-top:3rem;display:grid;gap:1.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:24px;background:var(--s1)}
+@media(min-width:900px){.calc{grid-template-columns:1fr 1.2fr;padding:2.2rem}}
+.calc h3{font-family:var(--fd);color:#fff;font-size:1.1rem}
+.calc label{display:block;margin-top:1.2rem;font-size:.85rem;font-weight:600}
+.calc input[type=number]{width:100%;margin-top:.4rem;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:#fff;padding:0 1rem;font:inherit}
+.calc input[type=range]{width:100%;accent-color:var(--v);margin-top:.5rem}
+.tb{width:100%;border-collapse:collapse;font-size:.9rem}
+.tb th,.tb td{padding:.75rem .6rem;text-align:left;border-bottom:1px solid var(--line)}
+.tb th{color:var(--d);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.tb td:last-child{color:#fff;font-weight:800}.tb tr.on td{background:rgba(139,92,246,.12)}
+.fine{margin-top:1.4rem;font-size:.75rem;line-height:1.5;color:var(--d);max-width:46rem}
+/* dash mock */
+.dash{margin-top:1.5rem;padding:1.2rem;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.dash .r{display:flex;justify-content:space-between;font-size:.8rem;color:var(--d);padding:.45rem 0;border-bottom:1px solid var(--line)}
+.dash .bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:.9rem}.dash .bars i{flex:1;background:rgba(139,92,246,.5);border-radius:4px 4px 0 0}
+/* req + services */
+.g2{margin-top:2.5rem;display:grid;gap:1rem}@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.g3{grid-template-columns:repeat(3,1fr)}}
+.cd{padding:1.5rem;border:1px solid var(--line);border-radius:18px;background:var(--s1);transition:all .3s}
+.cd:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.45)}
+.cd h3{font-family:var(--fd);font-size:.98rem;color:#fff}.cd p{margin-top:.6rem;font-size:.88rem;color:var(--m)}
+.cd .n{font-family:var(--fd);color:var(--v);font-size:.8rem;display:block;margin-bottom:.8rem}
+.free{margin-top:1.2rem;padding:1.6rem;border-radius:20px;background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(139,92,246,.05));border:1px solid rgba(139,92,246,.4)}
+.free h3{font-family:var(--fd);color:#fff;font-size:1.15rem}.free p{margin-top:.6rem;color:var(--t);font-size:.92rem}
+/* faq */
+.faq{margin-top:2.5rem;display:grid;gap:.7rem;max-width:52rem}
+details{border:1px solid var(--line);border-radius:16px;background:var(--s1);transition:border-color .3s}
+details[open]{border-color:rgba(139,92,246,.45)}
+summary{cursor:pointer;list-style:none;padding:1.1rem 1.3rem;font-weight:700;color:#fff;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--v2);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 1.3rem 1.2rem;color:var(--m);font-size:.93rem}
+/* docs */
+.doc{display:flex;flex-direction:column;gap:1.2rem;padding:2rem;border:1px solid var(--line);border-radius:24px;background:var(--s1)}
+@media(min-width:800px){.doc{flex-direction:row;align-items:center;justify-content:space-between;padding:2.6rem}}
+.doc .lead{margin-top:.8rem}.dn{display:none;margin-top:.8rem;font-size:.85rem;color:#fbbf24}.dn.on{display:block}
+/* contact */
+.cw{padding:1.5rem;border-radius:28px;border:1px solid var(--line);background:radial-gradient(40rem 20rem at 0 0,rgba(139,92,246,.18),transparent 60%),var(--s1)}
+@media(min-width:640px){.cw{padding:2.5rem}}@media(min-width:1024px){.cw{padding:3.5rem}}
+.cg{display:grid;gap:2.5rem}@media(min-width:1024px){.cg{grid-template-columns:.85fr 1.15fr;gap:3.5rem}}
+.cs{margin-top:1.5rem;display:grid;gap:.6rem}
+.cs a.t{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border:1px solid var(--line);border-radius:99px;color:#fff;font-weight:700;font-size:.9rem;width:fit-content;transition:all .3s}
+.cs a.t:hover{border-color:var(--v);background:rgba(139,92,246,.1)}
+.fg{display:grid;gap:1.1rem}.fo{display:grid;gap:.35rem}.fo label{font-size:.85rem;font-weight:600}
+.fc{min-height:50px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 1rem;color:#fff;font:inherit;font-size:.9rem;outline:0;transition:all .3s}
+.fc:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(139,92,246,.22)}.fc.er{border-color:#ef4444}
+select.fc option{background:#0d0d15;color:#fff}
+.fr{display:grid;gap:1.1rem}@media(min-width:640px){.fr{grid-template-columns:1fr 1fr}}
+.fh{font-size:.75rem;color:var(--d);font-weight:400}.fe{display:none;font-size:.75rem;color:#f87171}.fe.on{display:block}
+.ok{display:none;padding:1.6rem;border:1px solid rgba(52,211,153,.4);border-radius:20px;background:var(--bg)}.ok.on{display:block}
+.ok h3{font-family:var(--fd);color:#fff}.ok textarea{margin-top:1rem;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--t);padding:.8rem 1rem;font:inherit;font-size:.85rem}
+.ok .acts{margin-top:1rem}.ok .eb{margin-top:1rem;font-size:.85rem;color:var(--d);text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.82rem;color:var(--d)}
+.fl{display:flex;flex-direction:column;gap:1rem;justify-content:space-between}@media(min-width:760px){.fl{flex-direction:row;align-items:center}}
+.fl nav{display:flex;flex-wrap:wrap;gap:1.2rem}.fl a:hover{color:#fff}
+</style>
 </head>
 <body>
+<header class="hd" id="hd"><div class="c nv">
+<a href="#top" class="br"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a0a12'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='bold' font-size='14' fill='url(%23g)' text-anchor='middle'%3ERF%3C/text%3E%3C/svg%3E" alt="RF">RF AGENCY</a>
+<nav class="lk"><a href="#how">Как мы работаем</a><a href="#platforms">Площадки</a><a href="#earn">Доход</a><a href="#who">Кого ищем</a><a href="#faq">FAQ</a></nav>
+<div class="hc"><a href="#contact" class="btn btn-p">Стать партнёром</a></div>
+<button class="mt" id="mt" aria-label="Открыть меню" aria-expanded="false">☰</button>
+</div></header>
+<div class="mm" id="mm">
+<a href="#how">Как мы работаем</a><a href="#platforms">Площадки</a><a href="#earn">Доход</a><a href="#who">Кого ищем</a><a href="#faq">FAQ</a><a href="#terms">Условия</a>
+<a href="#contact" class="btn btn-p">Стать партнёром</a>
+<a href="https://t.me/RFAgency812" target="_blank" rel="noopener noreferrer" class="btn btn-g">Написать в Telegram</a>
+</div>
 
-  <!-- Header -->
-  <header class="header" id="header">
-    <nav class="container header__nav">
-      <a href="#top" class="brand">
-        <span class="brand__logo">
-          <!-- Встроенный SVG логотип (вместо текста) -->
-          <svg viewBox="0 0 100 100" style="width:100%; height:100%;">
-             <defs>
-                <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-                   <stop offset="0%" stop-color="#8b5cf6"/>
-                   <stop offset="100%" stop-color="#22d3ee"/>
-                </linearGradient>
-             </defs>
-             <rect width="100" height="100" fill="#101018"/>
-             <text x="50" y="65" font-family="Unbounded, sans-serif" font-weight="bold" font-size="36" fill="url(#grad)" text-anchor="middle">RF</text>
-          </svg>
-        </span>
-        <span class="brand__text">
-          <span class="brand__name">RF AGENCY</span>
-          <span class="brand__tag">для стримеров</span>
-        </span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#about">О нас</a></li>
-        <li><a href="#services">Услуги</a></li>
-        <li><a href="#process">Как мы работаем</a></li>
-        <li><a href="#audience">Кому подходим</a></li>
-      </ul>
-      <div class="header__cta">
-        <a href="#contact" class="btn btn--primary">Обсудить сотрудничество</a>
-      </div>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
-        <span class="menu-toggle__inner">
-          <span class="menu-toggle__bar"></span>
-          <span class="menu-toggle__bar"></span>
-          <span class="menu-toggle__bar"></span>
-        </span>
-      </button>
-    </nav>
-  </header>
+<main id="top">
+<section class="hero"><div class="c">
+<div class="big" aria-hidden="true">RF AGENCY</div>
+<h1>Превращаем твой стрим в <span class="acc">стабильный доход</span></h1>
+<p class="lead">Берём на себя поиск рекламных возможностей, организацию интеграций и развитие вашего канала.</p>
+<div class="acts"><a href="#contact" class="btn btn-p">Стать партнёром</a><a href="#how" class="btn btn-g">Как мы работаем ↓</a></div>
+<div class="hint"><span>Для игровых стримеров</span><span>80% — стримеру</span><span>Подключение бесплатно</span></div>
+</div></section>
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <ul class="mobile-menu__list">
-      <li><a href="#about" class="mobile-menu__link">О нас <span>→</span></a></li>
-      <li><a href="#services" class="mobile-menu__link">Услуги <span>→</span></a></li>
-      <li><a href="#process" class="mobile-menu__link">Как мы работаем <span>→</span></a></li>
-      <li><a href="#audience" class="mobile-menu__link">Кому подходим <span>→</span></a></li>
-    </ul>
-    <div class="mobile-menu__footer">
-      <a href="#contact" class="btn btn--primary" style="width:100%">Обсудить сотрудничество</a>
-      <a href="https://t.me/RFAgency812" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" style="width:100%">Написать в Telegram</a>
-    </div>
-  </div>
+<section id="how" class="sec"><div class="c">
+<div class="rv"><span class="tag">Сотрудничество</span><h2>Как это работает: <span class="acc">три шага</span></h2></div>
+<div class="steps">
+<div class="st rv"><b>01</b><h3>Подключение</h3><p>Вы отправляете нам ссылку на свой канал. Мы знакомимся с контентом, оцениваем аудиторию и подбираем подходящие рекламные предложения.</p></div>
+<div class="st rv"><b>02</b><h3>Размещение</h3><p>После согласования условий вы получаете персональную ссылку или промокод. RF Agency бесплатно подготавливает необходимые баннеры и рекламные материалы по необходимости.</p></div>
+<div class="st rv"><b>03</b><h3>Получение дохода</h3><p>Аудитория переходит по вашей ссылке и совершает целевые действия. Партнёрская программа подтверждает результаты, после чего вы получаете свою долю вознаграждения.</p></div>
+</div></div></section>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero__grid-bg"></div>
-      <div class="hero__glow--1"></div>
-      <div class="hero__glow--2"></div>
-      <div class="container hero__container">
-        <div class="hero__content">
-          <div class="badge"><span class="dot-ping"></span>Агентство для игровых стримеров</div>
-          <h1 class="hero__title">Превращаем твой стрим в <span class="text-gradient">стабильный доход</span></h1>
-          <p class="hero__lead">Берём на себя поиск рекламных возможностей, организацию интеграций и развитие вашего канала.</p>
-          <div class="hero__actions">
-            <a href="#contact" class="btn btn--primary">Обсудить сотрудничество</a>
-            <a href="#process" class="btn btn--ghost">Как мы работаем ↓</a>
-          </div>
-          <p class="hero__footnote">Работаем со стримерами Twitch, YouTube и игровых площадок</p>
-        </div>
+<section id="platforms" class="sec"><div class="c">
+<div class="rv"><span class="tag">Партнёры</span><h2>Площадки и рекламные предложения</h2>
+<p class="lead">Мы подбираем предложения от игровых маркетплейсов, сервисов и игровых платформ. Состав доступных предложений зависит от тематики канала и условий рекламодателей.</p></div>
+<div class="pl">
+<div class="p3 rv"><div class="lg"><img src="assets/logos/ggsel.svg" alt="GGsel" onerror="this.remove()"><span class="wm">GGsel</span></div><small>Игровой маркетплейс</small></div>
+<div class="p3 rv"><div class="lg"><img src="assets/logos/funpay.svg" alt="FunPay" onerror="this.remove()"><span class="wm">FunPay</span></div><small>Маркетплейс игровых товаров</small></div>
+<div class="p3 rv"><div class="lg"><img src="assets/logos/musordrop.svg" alt="Musor Drop" onerror="this.remove()"><span class="wm">Musor Drop</span></div><small>Платформа CS2-кейсов</small></div>
+<div class="p3 rv"><div class="lg"><img src="assets/logos/playerok.svg" alt="Playerok" onerror="this.remove()"><span class="wm">Playerok</span></div><small>Игровой маркетплейс</small></div>
+</div>
+<div class="more rv"><b>+</b><p><strong style="color:#fff">И не только эти.</strong> Список выше — примеры. Мы работаем с разными площадками и рассматриваем новые предложения под тематику вашего канала. Названия принадлежат их владельцам; это не означает официального партнёрства.</p></div>
+</div></section>
 
-        <!-- Stream Mockup -->
-        <div class="stream-mock">
-          <div class="stream-mock__glow"></div>
-          <div class="stream-mock__card">
-            <div class="stream-mock__toolbar">
-              <div class="stream-mock__dots">
-                <span class="stream-mock__dot stream-mock__dot--red"></span>
-                <span class="stream-mock__dot stream-mock__dot--yellow"></span>
-                <span class="stream-mock__dot stream-mock__dot--green"></span>
-              </div>
-              <div class="stream-mock__live"><span class="dot-ping" style="width:6px;height:6px;background:#f87171"></span>Live</div>
-              <span class="stream-mock__viewers">👁 1 248 смотрят</span>
-            </div>
-            <div class="stream-mock__video">
-              <div class="stream-mock__video-bg"></div>
-              <div class="stream-mock__video-mountain"></div>
-              <div class="stream-mock__badge stream-mock__badge--category">
-                <span class="stream-mock__dot-live"></span>Категория: Just Chatting → Игра дня
-              </div>
-              <div class="stream-mock__badge stream-mock__badge--mic">
-                🎙 Микрофон <div class="mic"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-            <div class="stream-mock__chat">
-              <div class="chat-line"><span class="chat-line__name" style="color:var(--cyan)">NeonFox:</span><span class="chat-line__text">разбор строительства был топ 🔥</span></div>
-              <div class="chat-line"><span class="chat-line__name" style="color:var(--purple)">pixelQueen:</span><span class="chat-line__text">го ещё раунд!</span></div>
-              <div class="chat-line"><span class="chat-line__name" style="color:var(--blue)">GhostByte:</span><span class="chat-line__text">стрим как всегда на уровне</span></div>
-            </div>
-          </div>
+<section id="earn" class="sec"><div class="c">
+<div class="rv"><span class="tag">Доход</span><h2>Зарабатывайте вместе с <span class="acc">RF Agency</span></h2></div>
+<div class="split rv" role="img" aria-label="80% стримеру, 20% RF Agency"><div class="a">80% — стримеру</div><div class="b">20%</div></div>
+<div class="eg rv">
+<div class="bx"><small>Вознаграждение агентства</small><strong>1 000 ₽</strong></div>
+<div class="bx h"><small>Стример получает</small><strong>800 ₽</strong></div>
+<div class="bx"><small>RF Agency получает</small><strong>200 ₽</strong></div></div>
+<p class="note rv">Распределение рассчитывается от партнёрского вознаграждения, а не от общей суммы покупок пользователей. Пример: за подтверждённые действия аудитории партнёрская программа начислила, а агентство фактически получило 1 000 ₽.</p>
 
-          <!-- Floating Cards -->
-          <div class="float-card float-card--donate">
-            <div class="float-card__icon">💸</div>
-            <div class="float-card__body">
-              <div class="float-card__label">Новый донат</div>
-              <div class="float-card__value">+500 ₽</div>
-              <div class="float-card__sub">от зрителя NeonFox</div>
-            </div>
-          </div>
-          <div class="float-card float-card--contract">
-            <div class="float-card__icon">📈</div>
-            <div class="float-card__body">
-              <div class="float-card__label">Рекламный контракт</div>
-              <div class="float-card__value">30 000 ₽</div>
-              <div class="float-card__sub">3 интеграции · игровой бренд</div>
-            </div>
-          </div>
-          <div class="float-card float-card--partner">
-            <div class="float-card__icon">🤝</div>
-            <div class="float-card__body">
-              <div class="float-card__label">Партнёрская программа</div>
-              <div class="float-card__value">Одобрено</div>
-              <div class="float-card__sub">статус партнёра активирован</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="calc rv">
+<div><h3>Калькулятор: сколько можно получить</h3>
+<p class="note">Передвиньте ползунок или впишите свой средний онлайн — цифры пересчитаются.</p>
+<label for="rate">Средний онлайн, зрителей</label><input type="number" id="rate" value="10" min="1" max="1000" step="1">
+<input type="range" id="usr" min="1" max="200" value="10" aria-label="Средний онлайн"><p class="note" style="margin-top:.3rem">Онлайн: <b id="uv">10</b></p>
+<div class="bx h" style="margin-top:1.2rem"><small>Ориентировочно стримеру в месяц</small><strong id="res">800 ₽</strong></div>
+<div class="dash"><div class="r"><span>Отчёт по каналу</span><span>пример макета</span></div><div class="r"><span>Средний онлайн</span><span id="dv">10</span></div><div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:90%"></i></div></div></div>
+<div><table class="tb"><thead><tr><th>Средний онлайн</th><th>Стримеру в месяц</th></tr></thead><tbody id="tbody"></tbody></table>
+<p class="note">Упрощённая линейная модель: 80 ₽ в месяц на каждого среднего зрителя (10 зрителей — 800 ₽). Реальные ставки согласуются с вами до запуска.</p></div></div>
+<p class="fine rv">* Все суммы являются ориентировочными примерами расчёта и не гарантируют определённый доход. Фактический заработок зависит от среднего онлайна, активности аудитории, переходов, конверсии, условий конкретной партнёрской программы и подтверждения целевых действий.</p>
+</div></section>
 
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="about__grid">
-          <div class="reveal">
-            <span class="badge">О нас</span>
-            <h2 class="section__title">Агентство, которое работает <span class="text-gradient">на стороне стримера</span></h2>
-            <p class="section__lead">RF Agency помогает игровым стримерам зарабатывать на любимом деле. Мы закрываем коммерческую часть — поиск рекламодателей, переговоры и организацию интеграций, — чтобы вы могли сосредоточиться на контенте.</p>
-            <p class="section__lead">Мы не обещаем мгновенных результатов: вместо этого предлагаем системную работу над каналом и прозрачные условия на каждом этапе.</p>
-          </div>
-          <div class="about-cards">
-            <div class="about-card reveal">
-              <span class="about-card__icon">🎯</span>
-              <h3 class="about-card__title">Рекламные возможности</h3>
-              <p class="about-card__text">Находим рекламные предложения, которые подходят тематике и аудитории вашего канала.</p>
-            </div>
-            <div class="about-card reveal" style="transition-delay:100ms">
-              <span class="about-card__icon">🎬</span>
-              <h3 class="about-card__title">Рекламные интеграции</h3>
-              <p class="about-card__text">Организуем размещение рекламы: от согласования формата до запуска интеграции.</p>
-            </div>
-            <div class="about-card reveal" style="transition-delay:200ms">
-              <span class="about-card__icon">🔗</span>
-              <h3 class="about-card__title">Партнёрские программы</h3>
-              <p class="about-card__text">Помогаем с подключением к партнёрским программам и работой с ними.</p>
-            </div>
-            <div class="about-card reveal" style="transition-delay:300ms">
-              <span class="about-card__icon">🚀</span>
-              <h3 class="about-card__title">Личный бренд</h3>
-              <p class="about-card__text">Развиваем ваше присутствие на других площадках и укрепляем личный бренд.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="who" class="sec"><div class="c">
+<div class="rv"><span class="tag">Требования</span><h2>Кого мы ищем?</h2><p class="lead">Мы открыты к сотрудничеству с игровыми стримерами, которые регулярно ведут трансляции и развивают свои каналы.</p></div>
+<div class="g2 g3">
+<div class="cd rv"><span class="n">01</span><h3>Регулярные трансляции</h3><p>Желательно от 3 раз в неделю.</p></div>
+<div class="cd rv"><span class="n">02</span><h3>Длительность эфиров</h3><p>В среднем от 2 часов.</p></div>
+<div class="cd rv"><span class="n">03</span><h3>Активная аудитория</h3><p>Заинтересованная в тематике канала.</p></div>
+<div class="cd rv"><span class="n">04</span><h3>Рекламные материалы</h3><p>Готовность размещать согласованные материалы.</p></div>
+<div class="cd rv"><span class="n">05</span><h3>Правила</h3><p>Соблюдение правил площадки и требований рекламодателя.</p></div></div>
+<p class="note rv">Мы рассматриваем каналы с разным размером аудитории. Важны не только цифры среднего онлайна, но и регулярность эфиров, активность зрителей и соответствие аудитории рекламному предложению. Требования ориентировочные — небольшому каналу мы не откажем автоматически.</p>
+<div class="acts"><a href="#contact" class="btn btn-p">Отправить канал на рассмотрение</a></div>
+</div></section>
 
-    <!-- Services -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="reveal" style="text-align:center; margin:0 auto; max-width:42rem">
-          <span class="badge">Что мы предлагаем</span>
-          <h2 class="section__title">Услуги, закрывающие <span class="text-gradient">коммерческую часть</span> канала</h2>
-          <p class="section__lead">Вы занимаетесь контентом — мы берём на себя всё, что связано с рекламой и развитием.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <span class="service-card__icon">🎯</span>
-            <h3 class="service-card__title">Поиск рекламодателей</h3>
-            <p class="service-card__text">Подбираем рекламные предложения с учётом тематики и аудитории канала.</p>
-          </article>
-          <article class="service-card reveal" style="transition-delay:100ms">
-            <span class="service-card__icon">🎬</span>
-            <h3 class="service-card__title">Рекламные интеграции</h3>
-            <p class="service-card__text">Помогаем организовать размещение рекламы: формат, тайминги, согласование и запуск.</p>
-          </article>
-          <article class="service-card reveal" style="transition-delay:200ms">
-            <span class="service-card__icon">✨</span>
-            <h3 class="service-card__title">Развитие канала</h3>
-            <p class="service-card__text">Помогаем с позиционированием, оформлением и упаковкой канала.</p>
-          </article>
-          <article class="service-card reveal" style="transition-delay:300ms">
-            <span class="service-card__icon">🧭</span>
-            <h3 class="service-card__title">Маркетинговая стратегия</h3>
-            <p class="service-card__text">Помогаем определить направления развития и привлечения аудитории.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section id="services" class="sec"><div class="c">
+<div class="rv"><span class="tag">Что делаем</span><h2>Берём организацию рекламы на себя</h2></div>
+<div class="g2 g3">
+<div class="cd rv"><h3>Поиск рекламодателей</h3><p>Ищем рекламодателей и партнёрские предложения.</p></div>
+<div class="cd rv"><h3>Ставки и условия</h3><p>Согласовываем ставки и условия.</p></div>
+<div class="cd rv"><h3>Ссылки и промокоды</h3><p>Создаём персональные ссылки и промокоды.</p></div>
+<div class="cd rv"><h3>Размещения</h3><p>Организуем рекламные размещения.</p></div>
+<div class="cd rv"><h3>Аналитика</h3><p>Ведём аналитику и учёт результатов.</p></div>
+<div class="cd rv"><h3>Материалы</h3><p>Готовим баннеры и рекламные материалы.</p></div></div>
+<div class="free rv"><h3>Баннеры, графика и рекламные тексты — бесплатно</h3><p>Если вам нужны материалы для рекламного размещения, RF Agency подготовит согласованные баннеры, графику и рекламные тексты бесплатно по запросу.</p></div>
+</div></section>
 
-    <!-- Process -->
-    <section id="process" class="section">
-      <div class="container">
-        <div class="reveal" style="text-align:center; margin:0 auto; max-width:42rem">
-          <span class="badge">Как проходит сотрудничество</span>
-          <h2 class="section__title">Четыре шага <span class="text-gradient">до первых интеграций</span></h2>
-        </div>
-        <ol class="process-list">
-          <li class="process-step reveal">
-            <div class="process-step__num">01</div>
-            <h3 class="process-step__title">Знакомство и анализ канала</h3>
-            <p class="process-step__text">Смотрим на контент, аудиторию и тематику, чтобы понять сильные стороны канала.</p>
-          </li>
-          <li class="process-step reveal" style="transition-delay:130ms">
-            <div class="process-step__num">02</div>
-            <h3 class="process-step__title">Обсуждение условий сотрудничества</h3>
-            <p class="process-step__text">Прозрачно проговариваем формат работы, ожидания и условия — без скрытых пунктов.</p>
-          </li>
-          <li class="process-step reveal" style="transition-delay:260ms">
-            <div class="process-step__num">03</div>
-            <h3 class="process-step__title">Подбор рекламных возможностей</h3>
-            <p class="process-step__text">Ищем предложения, которые органично впишутся в контент и не будут раздражать зрителей.</p>
-          </li>
-          <li class="process-step reveal" style="transition-delay:390ms">
-            <div class="process-step__num">04</div>
-            <h3 class="process-step__title">Запуск интеграций и анализ</h3>
-            <p class="process-step__text">Запускаем размещения, отслеживаем результаты и корректируем стратегию.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+<section id="faq" class="sec"><div class="c">
+<div class="rv"><span class="tag">FAQ</span><h2>Часто задаваемые вопросы</h2></div>
+<div class="faq">
+<details><summary>Нужно ли платить за подключение?</summary><p>Нет. Подключение, сопровождение и подготовка согласованных рекламных материалов бесплатны.</p></details>
+<details><summary>Откуда берётся мой доход?</summary><p>Из партнёрского вознаграждения за подтверждённые действия пользователей, привлечённых по вашей персональной ссылке или промокоду.</p></details>
+<details><summary>Почему агентство получает 20%?</summary><p>RF Agency занимается поиском предложений, согласованием условий, организацией размещений, учётом результатов и сопровождением сотрудничества.</p></details>
+<details><summary>Как я узнаю, сколько заработал?</summary><p>Вы получаете отдельную статистику по своему каналу и ежемесячный отчёт. Также можете запросить актуальные данные в рабочий день.</p></details>
+<details><summary>Гарантирован ли доход?</summary><p>Нет. Доход зависит от активности аудитории, переходов, целевых действий, условий партнёрской программы и подтверждения операций.</p></details>
+<details><summary>Кто делает баннеры?</summary><p>RF Agency бесплатно подготовит согласованные баннеры, графические материалы и рекламные тексты по вашему запросу.</p></details>
+<details><summary>Обязательно ли соглашаться на каждое предложение?</summary><p>Нет. Каждая рекламная кампания предварительно согласовывается с вами.</p></details>
+<details><summary>Можно ли сотрудничать с другими агентствами?</summary><p>Да. Сотрудничество с RF Agency не является эксклюзивным, если иное отдельно не согласовано.</p></details>
+<details><summary>С какими каналами вы работаете?</summary><p>Мы рассматриваем игровые каналы с разным размером аудитории. Решение зависит от регулярности трансляций, активности зрителей и соответствия аудитории рекламному предложению.</p></details>
+</div></div></section>
 
-    <!-- Audience -->
-    <section id="audience" class="section">
-      <div class="container">
-        <div class="audience__grid">
-          <div class="reveal">
-            <span class="badge">Кому подходим</span>
-            <h2 class="section__title">Работаем с теми, кто <span class="text-gradient">серьёзно про контент</span></h2>
-            <p class="section__lead">Количество подписчиков — не единственный критерий отбора. Нам важны регулярность эфиров, отношение к делу и готовность развиваться вместе.</p>
-            <div class="audience-note">
-              <span class="audience-note__icon">💡</span>
-              <p class="audience-note__text">Если вы только начинаете, но подходите к стримам системно — оставьте заявку. Обсудим, чего уже можно достичь на вашем этапе.</p>
-            </div>
-          </div>
-          <div class="audience-cards">
-            <div class="audience-card reveal">
-              <span class="audience-card__icon">🟣</span>
-              <h3 class="audience-card__title">Twitch-стримерам</h3>
-              <p class="audience-card__text">Проводим прямые трансляции и хотим монетизировать эфиры без ущерба для контента.</p>
-            </div>
-            <div class="audience-card reveal" style="transition-delay:100ms">
-              <span class="audience-card__icon">🔴</span>
-              <h3 class="audience-card__title">YouTube-стримерам</h3>
-              <p class="audience-card__text">Ведём трансляции и записи на YouTube и ищем системный подход к рекламе.</p>
-            </div>
-            <div class="audience-card reveal" style="transition-delay:200ms">
-              <span class="audience-card__icon">🎮</span>
-              <h3 class="audience-card__title">Игровым блогерам</h3>
-              <p class="audience-card__text">Создаём игровой контент в любых форматах — от обзоров до летсплеев.</p>
-            </div>
-            <div class="audience-card reveal" style="transition-delay:300ms">
-              <span class="audience-card__icon">🌱</span>
-              <h3 class="audience-card__title">Небольшим и средним каналам</h3>
-              <p class="audience-card__text">Растим канал и хотим выстроить монетизацию с первых шагов.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="terms" class="sec"><div class="c">
+<div class="doc rv"><div><span class="tag">Документы</span><h2>Полные условия сотрудничества</h2>
+<p class="lead">Здесь вы можете ознакомиться с подробными условиями работы с RF Agency: распределением вознаграждения, отчётностью, выплатами, корректировками, обязанностями сторон и порядком прекращения сотрудничества.</p>
+<p class="dn" id="dn">Файл условий ещё не загружен на сайт. Запросите его в Telegram: @RFAgency812.</p></div>
+<a href="docs/rf-agency-terms.pdf" id="dl" class="btn btn-p" target="_blank" rel="noopener" style="flex-shrink:0">Скачать условия сотрудничества</a></div>
+</div></section>
 
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-wrapper reveal">
-          <div class="contact__grid">
-            <div>
-              <h2 class="contact__title">Готов развивать свой канал <span class="text-gradient">вместе с нами?</span></h2>
-              <p class="contact__lead">Расскажи немного о своём канале — обсудим возможности сотрудничества.</p>
-              <a href="https://t.me/RFAgency812" target="_blank" rel="noopener noreferrer" class="contact__tg-btn">
-                <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.6 7c.4-.3-.1-.5-.6-.2L7.7 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.2 1.3Z"/></svg>
-                Или напиши в Telegram
-              </a>
-            </div>
-            <div>
-              <form id="contact-form" class="form-grid" novalidate>
-                <div class="form-group">
-                  <label for="f-name">Имя или никнейм</label>
-                  <input type="text" id="f-name" class="form-control" placeholder="Например, Alex" autocomplete="nickname">
-                  <span class="form-error" id="err-name">Укажи имя или никнейм, минимум 2 символа.</span>
-                </div>
-                <div class="form-group">
-                  <label for="f-channel">Ссылка на канал</label>
-                  <input type="text" id="f-channel" class="form-control" placeholder="twitch.tv/nickname" autocomplete="url">
-                  <span class="form-error" id="err-channel">Укажи ссылку на канал, например twitch.tv/nickname.</span>
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="f-platform">Основная платформа</label>
-                    <select id="f-platform" class="form-control" style="color:var(--slate-600)">
-                      <option value="" disabled selected>Выбери платформу</option>
-                      <option value="Twitch" style="color:#fff">Twitch</option>
-                      <option value="YouTube" style="color:#fff">YouTube</option>
-                      <option value="Kick" style="color:#fff">Kick</option>
-                      <option value="VK Play Live" style="color:#fff">VK Play Live</option>
-                      <option value="Другая" style="color:#fff">Другая</option>
-                    </select>
-                    <span class="form-error" id="err-platform">Выбери основную платформу.</span>
-                  </div>
-                  <div class="form-group">
-                    <label for="f-online">Средний онлайн <span class="form-hint">(Зрителей одновременно)</span></label>
-                    <input type="text" id="f-online" class="form-control" placeholder="Например, 25" inputmode="numeric">
-                    <span class="form-error" id="err-online">Укажи средний онлайн числом, например 25.</span>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="f-contact">Контакт для связи <span class="form-hint">(Telegram, почта или телефон)</span></label>
-                  <input type="text" id="f-contact" class="form-control" placeholder="@username" autocomplete="off">
-                  <span class="form-error" id="err-contact">Укажи Telegram (@username), почту или телефон.</span>
-                </div>
-                <button type="submit" class="btn btn--primary" style="margin-top:0.5rem; min-height:52px">Оставить заявку</button>
-                <p style="text-align:center; font-size:0.75rem; color:var(--slate-500)">Мы не обещаем гарантированный доход. Условия сотрудничества обсуждаем индивидуально.</p>
-              </form>
+<section id="contact" class="sec"><div class="c"><div class="cw rv"><div class="cg">
+<div><h2 style="margin-top:0">Готовы подключить свой канал?</h2>
+<p class="lead">Отправьте нам ссылку на свой канал. Мы рассмотрим его, оценим возможности сотрудничества и предложим подходящие рекламные варианты.</p>
+<div class="cs"><a class="t" href="https://t.me/RFAgency812" target="_blank" rel="noopener noreferrer">Telegram: @RFAgency812</a></div></div>
+<div>
+<form id="cf" class="fg" novalidate>
+<div class="fo"><label for="f-name">Имя или никнейм</label><input class="fc" id="f-name" placeholder="Например, Alex" autocomplete="nickname"><span class="fe" id="err-name">Укажи имя, минимум 2 символа.</span></div>
+<div class="fo"><label for="f-channel">Ссылка на канал</label><input class="fc" id="f-channel" placeholder="twitch.tv/nickname" autocomplete="url"><span class="fe" id="err-channel">Укажи ссылку на канал.</span></div>
+<div class="fr"><div class="fo"><label for="f-platform">Платформа</label><select class="fc" id="f-platform"><option value="" disabled selected>Выбери платформу</option><option>Twitch</option><option>YouTube</option><option>Kick</option><option>VK Play Live</option><option>Другая</option></select><span class="fe" id="err-platform">Выбери платформу.</span></div>
+<div class="fo"><label for="f-online">Средний онлайн <span class="fh">(зрителей)</span></label><input class="fc" id="f-online" placeholder="Например, 25" inputmode="numeric"><span class="fe" id="err-online">Укажи число, например 25.</span></div></div>
+<div class="fo"><label for="f-contact">Контакт <span class="fh">(Telegram, почта или телефон)</span></label><input class="fc" id="f-contact" placeholder="@username" autocomplete="off"><span class="fe" id="err-contact">Укажи контакт для связи.</span></div>
+<button type="submit" class="btn btn-p" style="min-height:52px">Стать партнёром RF Agency</button>
+<p style="text-align:center;font-size:.75rem;color:var(--d)">Мы не гарантируем доход. Каждое размещение согласуется с вами заранее.</p>
+</form>
+<div id="ok" class="ok"><h3>Заявка готова к отправке</h3><p class="note">Отправь это сообщение нашему боту в Telegram, <b id="sn"></b>.</p>
+<textarea id="sm" readonly rows="7"></textarea>
+<div class="acts"><a href="https://t.me/rf_agency_bot" target="_blank" rel="noopener noreferrer" class="btn btn-p">Открыть бота</a><button type="button" id="cp" class="btn btn-g">Скопировать текст</button></div>
+<button type="button" id="eb" class="eb">Изменить данные</button></div>
+</div></div></div></div></section>
+</main>
 
-              <div id="form-success" class="form-success">
-                <span class="form-success__icon">✓</span>
-                <h3 class="form-success__title">Заявка готова к отправке</h3>
-                <p class="form-success__text">Чтобы мы её получили, отправь это сообщение нашему боту в Telegram. Текст уже подготовлен, <b id="success-name"></b>.</p>
-                <textarea id="success-message" class="form-success__textarea" readonly rows="7"></textarea>
-                <div class="form-success__actions">
-                  <a href="#" id="tg-send-btn" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="flex:1">
-                    <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.6 7c.4-.3-.1-.5-.6-.2L7.7 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.2 1.3Z"/></svg>
-                    Открыть бота
-                  </a>
-                  <button type="button" id="copy-btn" class="btn btn--ghost" style="flex:1">Скопировать текст</button>
-                </div>
-                <button type="button" id="edit-btn" class="form-success__edit">Изменить данные</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<footer><div class="c fl"><span>© <span id="yr"></span> RF Agency</span>
+<nav><a href="#how">Как мы работаем</a><a href="#earn">Доход</a><a href="#faq">FAQ</a><a href="#terms">Условия</a><a href="https://t.me/RFAgency812" target="_blank" rel="noopener noreferrer">@RFAgency812</a></nav></div></footer>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a href="#top" class="brand">
-            <span class="brand__logo">
-              <svg viewBox="0 0 100 100" style="width:100%; height:100%;">
-                 <defs>
-                    <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
-                       <stop offset="0%" stop-color="#8b5cf6"/>
-                       <stop offset="100%" stop-color="#22d3ee"/>
-                    </linearGradient>
-                 </defs>
-                 <rect width="100" height="100" fill="#101018"/>
-                 <text x="50" y="65" font-family="Unbounded, sans-serif" font-weight="bold" font-size="36" fill="url(#grad2)" text-anchor="middle">RF</text>
-              </svg>
-            </span>
-            <span class="brand__text">
-              <span class="brand__name">RF AGENCY</span>
-              <span class="brand__tag">для стримеров</span>
-            </span>
-          </a>
-          <p class="footer__desc">Агентство продвижения для игровых стримеров. Помогаем находить рекламные возможности и развивать канал.</p>
-        </div>
-        <nav>
-          <h3 class="footer__nav-title">Навигация</h3>
-          <ul class="footer__nav-list">
-            <li><a href="#about">О нас</a></li>
-            <li><a href="#services">Услуги</a></li>
-            <li><a href="#process">Как мы работаем</a></li>
-            <li><a href="#audience">Кому подходим</a></li>
-            <li><a href="#contact">Оставить заявку</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h3 class="footer__nav-title">Связь</h3>
-          <a href="https://t.me/RFAgency812" target="_blank" rel="noopener noreferrer" class="contact__tg-btn" style="margin-top:1rem">
-            <svg style="width:16px;height:16px;color:var(--cyan)" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.6 7c.4-.3-.1-.5-.6-.2L7.7 13.3l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.2 1.3Z"/></svg>
-            @RFAgency812
-          </a>
-          <p class="footer__desc" style="max-width:20rem">Напишите нам — ответим и обсудим ваш канал.</p>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p class="footer__copy">© <span id="year"></span> RF Agency</p>
-        <p class="footer__copy">Сайт предназначен для стримеров и авторов каналов</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Установка года
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // Логика скролла хедера
-      const header = document.getElementById('header');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 24) {
-          header.classList.add('is-scrolled');
-        } else {
-          header.classList.remove('is-scrolled');
-        }
-      }, { passive: true });
-
-      // Мобильное меню
-      const menuToggle = document.getElementById('menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const body = document.body;
-
-      menuToggle.addEventListener('click', () => {
-        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-        menuToggle.setAttribute('aria-expanded', !isOpen);
-        if (!isOpen) {
-          mobileMenu.classList.add('is-open');
-          header.classList.add('is-open');
-          body.style.overflow = 'hidden';
-        } else {
-          mobileMenu.classList.remove('is-open');
-          header.classList.remove('is-open');
-          body.style.overflow = '';
-        }
-      });
-
-      // Закрытие меню по клику на ссылку
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          menuToggle.setAttribute('aria-expanded', 'false');
-          mobileMenu.classList.remove('is-open');
-          header.classList.remove('is-open');
-          body.style.overflow = '';
-        });
-      });
-
-      // Scroll Reveal анимации
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-      // Валидация формы
-      const form = document.getElementById('contact-form');
-      const successDiv = document.getElementById('form-success');
-      const platformSelect = document.getElementById('f-platform');
-
-      // Меняем цвет селекта при выборе
-      platformSelect.addEventListener('change', (e) => {
-        e.target.style.color = '#fff';
-      });
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        let isValid = true;
-
-        const fields = [
-          { id: 'f-name', err: 'err-name', validate: (v) => v.trim().length >= 2 },
-          { id: 'f-channel', err: 'err-channel', validate: (v) => v.trim().length > 4 },
-          { id: 'f-platform', err: 'err-platform', validate: (v) => v !== '' },
-          { id: 'f-online', err: 'err-online', validate: (v) => /^\d{1,6}$/.test(v.trim()) },
-          { id: 'f-contact', err: 'err-contact', validate: (v) => v.trim().length >= 5 }
-        ];
-
-        // Сброс ошибок
-        fields.forEach(f => {
-          document.getElementById(f.id).classList.remove('error');
-          document.getElementById(f.err).classList.remove('is-visible');
-        });
-
-        // Проверка
-        fields.forEach(f => {
-          const el = document.getElementById(f.id);
-          if (!f.validate(el.value)) {
-            el.classList.add('error');
-            document.getElementById(f.err).classList.add('is-visible');
-            isValid = false;
-          }
-        });
-
-        if (isValid) {
-          // Сбор данных
-          const data = {
-            name: document.getElementById('f-name').value.trim(),
-            channel: document.getElementById('f-channel').value.trim(),
-            platform: document.getElementById('f-platform').value,
-            online: document.getElementById('f-online').value.trim(),
-            contact: document.getElementById('f-contact').value.trim()
-          };
-
-          // Формирование сообщения
-          const msg = `Здравствуйте! Хочу обсудить сотрудничество с RF Agency.\n\nИмя / ник: ${data.name}\nКанал: ${data.channel}\nПлатформа: ${data.platform}\nСредний онлайн: ${data.online}\nКонтакт: ${data.contact}`;
-
-          // Настройка экрана успеха
-          document.getElementById('success-name').textContent = data.name;
-          document.getElementById('success-message').value = msg;
-          
-          // Ссылка на бота (теперь ведет на @rf_agency_bot)
-          const tgLink = `https://t.me/rf_agency_bot`;
-          document.getElementById('tg-send-btn').href = tgLink;
-
-          form.style.display = 'none';
-          successDiv.classList.add('is-active');
-        }
-      });
-
-      // Кнопка "Скопировать"
-      document.getElementById('copy-btn').addEventListener('click', function() {
-        const text = document.getElementById('success-message').value;
-        navigator.clipboard.writeText(text).then(() => {
-          const originalText = this.textContent;
-          this.textContent = 'Скопировано!';
-          setTimeout(() => this.textContent = originalText, 2000);
-        });
-      });
-
-      // Кнопка "Изменить"
-      document.getElementById('edit-btn').addEventListener('click', () => {
-        form.style.display = 'grid';
-        successDiv.classList.remove('is-active');
-      });
-    });
-  </script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+const hd=$('hd'),mt=$('mt'),mm=$('mm');
+addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>24),{passive:true});
+const close=()=>{mm.classList.remove('op');hd.classList.remove('op');mt.setAttribute('aria-expanded','false');mt.textContent='☰';document.body.style.overflow=''};
+mt.onclick=()=>{const o=mt.getAttribute('aria-expanded')!=='true';if(!o)return close();mm.classList.add('op');hd.classList.add('op');mt.setAttribute('aria-expanded','true');mt.textContent='✕';document.body.style.overflow='hidden'};
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// CPA calculator
+const PER=80,rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽',rate=$('rate'),usr=$('usr');
+function calc(u){u=Math.min(1000,Math.max(1,Math.round(u)||1));$('uv').textContent=u;$('dv').textContent=u;$('res').textContent=rub(u*PER);
+$('tbody').innerHTML=[10,20,30,50,100].map(n=>`<tr class="${n===u?'on':''}"><td>${n}</td><td>${rub(n*PER)}</td></tr>`).join('')}
+usr.oninput=()=>{rate.value=usr.value;calc(+usr.value)};
+rate.oninput=()=>{const v=+rate.value;if(v>0){usr.value=Math.min(v,200);calc(v)}};
+calc(10);
+// Terms file check
+$('dl').addEventListener('click',e=>{e.preventDefault();const u=e.currentTarget.href;
+fetch(u,{method:'HEAD'}).then(r=>{if(r.ok)open(u,'_blank','noopener');else $('dn').classList.add('on')}).catch(()=>$('dn').classList.add('on'))});
+// Form
+const form=$('cf'),ok=$('ok');
+const F=[['f-name','err-name',v=>v.trim().length>=2],['f-channel','err-channel',v=>v.trim().length>4],['f-platform','err-platform',v=>v!==''],['f-online','err-online',v=>/^\d{1,6}$/.test(v.trim())],['f-contact','err-contact',v=>v.trim().length>=5]];
+form.addEventListener('submit',e=>{e.preventDefault();let good=true;
+F.forEach(([i,er,fn])=>{const el=$(i),bad=!fn(el.value);el.classList.toggle('er',bad);$(er).classList.toggle('on',bad);if(bad)good=false});
+if(!good)return;
+const g=i=>$(i).value.trim();
+$('sn').textContent=g('f-name');
+$('sm').value=`Здравствуйте! Хочу обсудить сотрудничество с RF Agency.\n\nИмя / ник: ${g('f-name')}\nКанал: ${g('f-channel')}\nПлатформа: ${$('f-platform').value}\nСредний онлайн: ${g('f-online')}\nКонтакт: ${g('f-contact')}`;
+form.style.display='none';ok.classList.add('on')});
+$('cp').onclick=function(){const t=$('sm').value,b=this,o=b.textContent;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{$('sm').select();document.execCommand('copy')}).finally(()=>{b.textContent='Скопировано!';setTimeout(()=>b.textContent=o,2000)})};
+$('eb').onclick=()=>{form.style.display='grid';ok.classList.remove('on')};
+});
+</script>
 </body>
 </html>
